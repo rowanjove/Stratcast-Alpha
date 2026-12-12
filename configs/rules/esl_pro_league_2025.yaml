@@ -1,0 +1,37 @@
+preset_id: esl_pro_league_2025
+version: "2025.1"
+description: "ESL Pro League S21-S24 (24 Teams: 2x All-BO3 Swiss + 8-Team Single Elim)"
+map_pool_policy: active_duty_as_of_start
+stages:
+  - id: stage1
+    type: swiss
+    team_count: 16
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: all_bo3
+    six_team_priority: valve_15
+    input_slots:
+      - { slot_range: [1, 16], source: direct_vrs_invite }
+
+  - id: stage2
+    type: swiss
+    team_count: 16
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: all_bo3
+    six_team_priority: valve_15
+    input_slots:
+      - { slot_range: [1, 8], source: direct_vrs_invite }
+      - { slot_range: [9, 16], source: stage1, rank_range: [1, 8] }
+
+  - id: playoffs
+    type: single_elim
+    team_count: 8
+    bracket_pairs: [[1, 8], [4, 5], [2, 7], [3, 6]]
+    default_best_of: 3
+    final_best_of: 5
+    has_third_place: false
+    input_slots:
+      - { slot_range: [1, 8], source: stage2, rank_range: [1, 8] }

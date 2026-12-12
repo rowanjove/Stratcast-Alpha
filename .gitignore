@@ -1,0 +1,57 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.numba_cache/
+dist/
+build/
+release/
+
+# Local runtime data & databases (never commit local DB, caches, keys or logs)
+data/
+*.sqlite
+*.db
+*.db-shm
+*.db-wal
+*.parquet
+
+# Secrets & local environment files
+.env
+.env.*
+*.pem
+*.key
+*.secret
+secrets.*
+*.local.json
+
+# Internal planning, PRD, research & development records
+AGENTS.md
+docs/
+scripts/audit_prediction_engine.py
+scripts/benchmark_calibration.py
+scripts/run_h2h_upgrade_experiments.py
+scripts/run_roster_intelligence_backtest.py
+scripts/train_and_register_v3_models.py
+scripts/train_and_register_v4_roster_models.py
+scripts/backfill_database.py
+scripts/backfill_roster_roles_and_stats.py
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build / training / release artifacts
+catboost_info/
+*.pkl
+*.zip
+*.sha256
+web/node_modules/
+web/dist/
+Stratcast.exe
+Stratcast-Alpha*.exe

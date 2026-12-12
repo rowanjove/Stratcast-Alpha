@@ -1,0 +1,7 @@
+preset_id: fissure_playground_16t
+extends: pgl_tier1_16t
+version: "2025.1"
+description: "FISSURE Playground 16 Teams (All-BO3 Swiss -> 8-team SE Playoffs, BO5 GF)"
+stage_overrides:
+  playoffs:
+    has_third_place: false

@@ -1,0 +1,28 @@
+schema_version: "2.0"
+template_id: double_elimination
+template_version: "1.0"
+name: Double Elimination Bracket (16 Teams)
+start_date_utc: "2027-03-01T10:00:00Z"
+tier: S
+environment: LAN
+simulation_mode_label: Double Elimination
+team_count: 16
+default_best_of: 3
+stages:
+  - stage_id: de_main
+    stage_name: Double Elimination Main Bracket
+    stage_type: double_elim
+    team_count: 16
+    advance_count: 1
+    eliminate_count: 15
+    opening_bo: 3
+    normal_bo: 3
+    final_bo: 5
+    wb_winner_map_advantage: 0
+    bracket_reset: false
+    position_x: 120
+    position_y: 120
+    transitions:
+      - slot_range: [1, 16]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite

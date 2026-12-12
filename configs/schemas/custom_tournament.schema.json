@@ -1,0 +1,774 @@
+{
+  "$defs": {
+    "CustomParticipantSpec": {
+      "description": "Single participant slot in a custom tournament (real roster or hypothetical override).",
+      "properties": {
+        "slot_seed": {
+          "minimum": 1,
+          "title": "Slot Seed",
+          "type": "integer"
+        },
+        "team_id": {
+          "minLength": 1,
+          "title": "Team Id",
+          "type": "string"
+        },
+        "team_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Team Name"
+        },
+        "locked_slot": {
+          "default": false,
+          "title": "Locked Slot",
+          "type": "boolean"
+        },
+        "roster_mode": {
+          "default": "current_verified",
+          "enum": [
+            "current_verified",
+            "event_registered",
+            "hypothetical"
+          ],
+          "title": "Roster Mode",
+          "type": "string"
+        },
+        "custom_player_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Custom Player Ids"
+        },
+        "standin_map": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Standin Map"
+        },
+        "coach_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coach Id"
+        },
+        "igl_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Igl Id"
+        }
+      },
+      "required": [
+        "slot_seed",
+        "team_id"
+      ],
+      "title": "CustomParticipantSpec",
+      "type": "object"
+    },
+    "CustomStageSpec": {
+      "description": "Universal stage configuration for Swiss, Single Elim, Double Elim, GSL, and Round Robin.",
+      "properties": {
+        "stage_id": {
+          "minLength": 1,
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "stage_name": {
+          "minLength": 1,
+          "title": "Stage Name",
+          "type": "string"
+        },
+        "stage_type": {
+          "enum": [
+            "swiss",
+            "single_elim",
+            "double_elim",
+            "gsl",
+            "round_robin"
+          ],
+          "title": "Stage Type",
+          "type": "string"
+        },
+        "team_count": {
+          "maximum": 128,
+          "minimum": 2,
+          "title": "Team Count",
+          "type": "integer"
+        },
+        "group_count": {
+          "default": 1,
+          "maximum": 16,
+          "minimum": 1,
+          "title": "Group Count",
+          "type": "integer"
+        },
+        "group_assignment": {
+          "default": "snake",
+          "enum": [
+            "snake",
+            "sequential",
+            "seeded"
+          ],
+          "title": "Group Assignment",
+          "type": "string"
+        },
+        "advance_count": {
+          "default": 0,
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Advance Count",
+          "type": "integer"
+        },
+        "eliminate_count": {
+          "default": 0,
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Eliminate Count",
+          "type": "integer"
+        },
+        "wins_to_advance": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Wins To Advance",
+          "type": "integer"
+        },
+        "losses_to_eliminate": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Losses To Eliminate",
+          "type": "integer"
+        },
+        "max_rounds": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Rounds"
+        },
+        "round1_pairing": {
+          "default": "half_split",
+          "enum": [
+            "half_split",
+            "fold",
+            "adjacent",
+            "custom_pairs"
+          ],
+          "title": "Round1 Pairing",
+          "type": "string"
+        },
+        "custom_pairs": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Custom Pairs"
+        },
+        "tiebreaker": {
+          "default": "buchholz",
+          "enum": [
+            "buchholz",
+            "median_buchholz",
+            "seed"
+          ],
+          "title": "Tiebreaker",
+          "type": "string"
+        },
+        "avoid_rematches": {
+          "default": true,
+          "title": "Avoid Rematches",
+          "type": "boolean"
+        },
+        "odd_bye_policy": {
+          "default": "lowest_active_seed",
+          "enum": [
+            "lowest_active_seed",
+            "highest_active_seed"
+          ],
+          "title": "Odd Bye Policy",
+          "type": "string"
+        },
+        "bracket_pairs": {
+          "anyOf": [
+            {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bracket Pairs"
+        },
+        "bye_seeds": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Bye Seeds",
+          "type": "array"
+        },
+        "has_third_place": {
+          "default": false,
+          "title": "Has Third Place",
+          "type": "boolean"
+        },
+        "gsl_mode": {
+          "default": "top_2",
+          "enum": [
+            "top_2",
+            "top_3"
+          ],
+          "title": "Gsl Mode",
+          "type": "string"
+        },
+        "rounds_multiplier": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 1,
+          "title": "Rounds Multiplier",
+          "type": "integer"
+        },
+        "wb_winner_map_advantage": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Wb Winner Map Advantage",
+          "type": "integer"
+        },
+        "bracket_reset": {
+          "default": false,
+          "title": "Bracket Reset",
+          "type": "boolean"
+        },
+        "is_eight_team_de_group": {
+          "default": false,
+          "title": "Is Eight Team De Group",
+          "type": "boolean"
+        },
+        "map_pool": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Pool"
+        },
+        "opening_bo": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                3,
+                5,
+                7
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opening Bo"
+        },
+        "normal_bo": {
+          "default": 3,
+          "enum": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "title": "Normal Bo",
+          "type": "integer"
+        },
+        "advancement_bo": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                3,
+                5,
+                7
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Advancement Bo"
+        },
+        "elimination_bo": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                3,
+                5,
+                7
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elimination Bo"
+        },
+        "final_bo": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                3,
+                5,
+                7
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Final Bo"
+        },
+        "third_place_bo": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                3,
+                5,
+                7
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Third Place Bo"
+        },
+        "bo_policy": {
+          "default": "custom",
+          "enum": [
+            "custom",
+            "major_standard",
+            "all_bo3",
+            "all_bo1",
+            "all_bo5"
+          ],
+          "title": "Bo Policy",
+          "type": "string"
+        },
+        "seeding_method": {
+          "default": "inherited_seed",
+          "enum": [
+            "inherited_seed",
+            "vrs_rank",
+            "stratcast_rating",
+            "random"
+          ],
+          "title": "Seeding Method",
+          "type": "string"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/StageTransitionRule"
+          },
+          "title": "Transitions",
+          "type": "array"
+        },
+        "position_x": {
+          "default": 0.0,
+          "title": "Position X",
+          "type": "number"
+        },
+        "position_y": {
+          "default": 0.0,
+          "title": "Position Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stage_id",
+        "stage_name",
+        "stage_type",
+        "team_count"
+      ],
+      "title": "CustomStageSpec",
+      "type": "object"
+    },
+    "StageTransitionRule": {
+      "description": "Defines how slots in a downstream stage are populated from upstream stages or direct invites.",
+      "properties": {
+        "slot_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Slot Range",
+          "type": "array"
+        },
+        "source_stage_id": {
+          "default": "direct_invite",
+          "title": "Source Stage Id",
+          "type": "string"
+        },
+        "selection_mode": {
+          "default": "direct_invite",
+          "enum": [
+            "direct_invite",
+            "all_advanced",
+            "rank_range",
+            "exact_record",
+            "group_placement",
+            "upper_bracket",
+            "lower_bracket"
+          ],
+          "title": "Selection Mode",
+          "type": "string"
+        },
+        "rank_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rank Range"
+        },
+        "exact_record": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exact Record"
+        },
+        "group_placements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Placements"
+        },
+        "group_pairing_mode": {
+          "default": "cross",
+          "enum": [
+            "cross",
+            "sequential",
+            "snake"
+          ],
+          "title": "Group Pairing Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot_range"
+      ],
+      "title": "StageTransitionRule",
+      "type": "object"
+    }
+  },
+  "description": "Complete self-contained custom tournament definition usable by UI, CLI, and AI Agents.",
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tournament_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tournament Id"
+    },
+    "name": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "start_date_utc": {
+      "format": "date-time",
+      "title": "Start Date Utc",
+      "type": "string"
+    },
+    "end_date_utc": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Date Utc"
+    },
+    "tier": {
+      "default": "S",
+      "enum": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "Q",
+        "Custom"
+      ],
+      "title": "Tier",
+      "type": "string"
+    },
+    "environment": {
+      "default": "LAN",
+      "enum": [
+        "LAN",
+        "Online",
+        "Hybrid"
+      ],
+      "title": "Environment",
+      "type": "string"
+    },
+    "simulation_mode_label": {
+      "default": "Custom Sandbox",
+      "title": "Simulation Mode Label",
+      "type": "string"
+    },
+    "team_count": {
+      "maximum": 128,
+      "minimum": 2,
+      "title": "Team Count",
+      "type": "integer"
+    },
+    "participants": {
+      "items": {
+        "$ref": "#/$defs/CustomParticipantSpec"
+      },
+      "title": "Participants",
+      "type": "array"
+    },
+    "default_map_pool": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Default Map Pool",
+      "type": "array"
+    },
+    "default_best_of": {
+      "default": 3,
+      "enum": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "title": "Default Best Of",
+      "type": "integer"
+    },
+    "map_reuse_allowed": {
+      "default": false,
+      "title": "Map Reuse Allowed",
+      "type": "boolean"
+    },
+    "template_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Template Id"
+    },
+    "template_version": {
+      "default": "1.0",
+      "title": "Template Version",
+      "type": "string"
+    },
+    "rule_preset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rule Preset Id"
+    },
+    "rule_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rule Version"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/CustomStageSpec"
+      },
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "start_date_utc",
+    "team_count",
+    "stages"
+  ],
+  "title": "CustomTournamentSpec",
+  "type": "object"
+}

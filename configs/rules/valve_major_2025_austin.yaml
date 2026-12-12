@@ -1,0 +1,49 @@
+preset_id: valve_major_2025_austin
+version: "2025.1"
+description: "CS2 32-Team Major (BLAST.tv Austin Major 2025, BO3 Grand Final)"
+map_pool_policy: active_duty_as_of_start
+stages:
+  - id: stage1
+    type: swiss
+    team_count: 16
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: major_standard
+    six_team_priority: valve_15
+    input_slots:
+      - { slot_range: [1, 16], source: direct_vrs_invite }
+
+  - id: stage2
+    type: swiss
+    team_count: 16
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: major_standard
+    six_team_priority: valve_15
+    input_slots:
+      - { slot_range: [1, 8], source: direct_vrs_invite }
+      - { slot_range: [9, 16], source: stage1, rank_range: [1, 8] }
+
+  - id: stage3
+    type: swiss
+    team_count: 16
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: major_standard
+    six_team_priority: valve_15
+    input_slots:
+      - { slot_range: [1, 8], source: direct_vrs_invite }
+      - { slot_range: [9, 16], source: stage2, rank_range: [1, 8] }
+
+  - id: playoffs
+    type: single_elim
+    team_count: 8
+    bracket_pairs: [[1, 8], [4, 5], [2, 7], [3, 6]]
+    default_best_of: 3
+    final_best_of: 3
+    has_third_place: false
+    input_slots:
+      - { slot_range: [1, 8], source: stage3, rank_range: [1, 8] }

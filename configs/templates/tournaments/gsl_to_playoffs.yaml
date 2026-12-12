@@ -1,0 +1,46 @@
+schema_version: "2.0"
+template_id: gsl_to_playoffs
+template_version: "1.0"
+name: 4x4 GSL Groups + 8T Playoffs (16 Teams)
+start_date_utc: "2027-03-15T10:00:00Z"
+tier: S
+environment: LAN
+simulation_mode_label: GSL + Playoffs
+team_count: 16
+default_best_of: 3
+stages:
+  - stage_id: gsl_groups
+    stage_name: GSL Groups (4x4)
+    stage_type: gsl
+    team_count: 16
+    group_count: 4
+    group_assignment: snake
+    advance_count: 8
+    eliminate_count: 8
+    gsl_mode: top_2
+    opening_bo: 3
+    normal_bo: 3
+    advancement_bo: 3
+    elimination_bo: 3
+    position_x: 100
+    position_y: 120
+    transitions:
+      - slot_range: [1, 16]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite
+  - stage_id: playoffs
+    stage_name: Playoffs (Quarterfinals+)
+    stage_type: single_elim
+    team_count: 8
+    advance_count: 1
+    eliminate_count: 7
+    normal_bo: 3
+    final_bo: 5
+    position_x: 420
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: gsl_groups
+        selection_mode: group_placement
+        group_placements: [1, 2]
+        group_pairing_mode: cross

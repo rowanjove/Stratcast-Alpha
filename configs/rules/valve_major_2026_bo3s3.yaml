@@ -1,0 +1,7 @@
+preset_id: valve_major_2026_bo3s3
+extends: valve_major_2025_budapest
+version: "2026.1"
+description: "CS2 32-Team Major (BO3 Stage 3 + BO5 Grand Final)"
+stage_overrides:
+  stage3:
+    bo_policy: all_bo3

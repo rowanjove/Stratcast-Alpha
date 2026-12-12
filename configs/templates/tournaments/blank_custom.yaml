@@ -1,0 +1,25 @@
+schema_version: "2.0"
+template_id: blank_custom
+template_version: "1.0"
+name: Blank Custom Tournament (8 Teams)
+start_date_utc: "2027-06-15T10:00:00Z"
+tier: Custom
+environment: LAN
+simulation_mode_label: Blank Custom
+team_count: 8
+default_best_of: 3
+stages:
+  - stage_id: stage_1
+    stage_name: Stage 1 Bracket
+    stage_type: single_elim
+    team_count: 8
+    advance_count: 1
+    eliminate_count: 7
+    normal_bo: 3
+    final_bo: 3
+    position_x: 120
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite

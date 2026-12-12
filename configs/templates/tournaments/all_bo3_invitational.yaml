@@ -1,0 +1,45 @@
+schema_version: "2.0"
+template_id: all_bo3_invitational
+template_version: "1.0"
+name: All-BO3 Invitational (16 Teams · Swiss + Playoffs)
+start_date_utc: "2027-04-20T10:00:00Z"
+tier: S
+environment: LAN
+simulation_mode_label: All BO3 Invitational
+team_count: 16
+default_best_of: 3
+stages:
+  - stage_id: swiss_bo3
+    stage_name: All-BO3 Swiss Stage
+    stage_type: swiss
+    team_count: 16
+    advance_count: 8
+    eliminate_count: 8
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: all_bo3
+    normal_bo: 3
+    tiebreaker: buchholz
+    avoid_rematches: true
+    position_x: 100
+    position_y: 120
+    transitions:
+      - slot_range: [1, 16]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite
+  - stage_id: playoffs_bo3
+    stage_name: All-BO3 Playoffs
+    stage_type: single_elim
+    team_count: 8
+    advance_count: 1
+    eliminate_count: 7
+    bo_policy: all_bo3
+    normal_bo: 3
+    final_bo: 3
+    position_x: 420
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: swiss_bo3
+        selection_mode: all_advanced

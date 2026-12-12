@@ -1,0 +1,21 @@
+db_path: "data/stratcast.db"
+snapshots_dir: "data/snapshots"
+external_dir: "data/external"
+rules_dir: "configs/rules"
+aliases_override_path: "configs/overrides/aliases.yaml"
+
+compute:
+  max_workers: 6
+  default_simulations: 100000
+  default_seed: 42
+
+ingest:
+  vrs_repo_url: "https://github.com/ValveSoftware/counter-strike_regional_standings.git"
+  liquipedia_api_url: "https://liquipedia.net/counterstrike/api.php"
+  liquipedia_user_agent: "StratcastAlpha/0.1 (local-cs2-analytics; https://github.com/rowanjove/Stratcast-Alpha)"
+  liquipedia_mediawiki_authorized: false
+  liquipedia_min_interval_sec: 2.5
+  liquipedia_batch_size: 50
+  vrs_safety_lag_hours: 24
+  fresh_max_hours: 24
+  stale_max_hours: 168

@@ -1,0 +1,438 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   STRATCAST TACTICAL DESIGN SYSTEM
+   Graphite surfaces · Tactical Amber primary · CT Cyan / T Gold semantics
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --dur-micro: 100ms;
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-page: 280ms;
+
+  /* Light Theme — Clean Broadcast Daylight */
+  --bg-canvas: #f2f4f7;
+  --bg-panel: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-inset: #ebeef3;
+  --bg-hover: #e3e8ef;
+  --bg-active: #dce3ee;
+
+  --border-subtle: #d7dde6;
+  --border-strong: #bac4d2;
+  --border-focus: #c97d0c;
+
+  --text-main: #11161f;
+  --text-secondary: #374151;
+  --text-muted: #5d6a7c;
+
+  /* Tactical Amber Primary */
+  --accent: #c87b08;
+  --accent-hover: #a86404;
+  --accent-soft: rgba(200, 123, 8, 0.11);
+  --accent-border: rgba(200, 123, 8, 0.36);
+
+  /* CS2 Tactical Side Semantics */
+  --ct: #0284c7;
+  --ct-soft: rgba(2, 132, 199, 0.11);
+  --ct-border: rgba(2, 132, 199, 0.35);
+
+  --t-side: #d97706;
+  --t-soft: rgba(217, 119, 6, 0.11);
+  --t-border: rgba(217, 119, 6, 0.35);
+
+  /* Competitive Outcome & Live Semantics */
+  --win: #15803d;
+  --win-solid: #167c3b;
+  --win-solid-hover: #126630;
+  --win-soft: rgba(21, 128, 61, 0.11);
+  --win-border: rgba(21, 128, 61, 0.35);
+
+  --loss: #dc2626;
+  --loss-soft: rgba(220, 38, 38, 0.1);
+  --loss-border: rgba(220, 38, 38, 0.35);
+
+  --live: #e11d48;
+  --live-soft: rgba(225, 29, 72, 0.12);
+  --live-border: rgba(225, 29, 72, 0.4);
+
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --warn-border: rgba(180, 83, 9, 0.36);
+
+  --violet: #6d4aff;
+  --violet-soft: rgba(109, 74, 255, 0.1);
+  --violet-border: rgba(109, 74, 255, 0.32);
+
+  --shadow-sm: 0 1px 2px rgba(12, 17, 26, 0.05);
+  --shadow-md: 0 8px 24px rgba(12, 17, 26, 0.1);
+  --shadow-drawer: -12px 0 32px rgba(12, 17, 26, 0.14);
+
+  --scrollbar-thumb: rgba(93, 106, 124, 0.38);
+  --scrollbar-thumb-hover: rgba(93, 106, 124, 0.62);
+
+  accent-color: var(--accent);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* Dark Graphite Tactical Surfaces */
+  --bg-canvas: #0b0e13;
+  --bg-panel: #121720;
+  --bg-elevated: #19202c;
+  --bg-inset: #0e121a;
+  --bg-hover: #1d2533;
+  --bg-active: #232d3e;
+
+  --border-subtle: #212936;
+  --border-strong: #323e50;
+  --border-focus: #f0a528;
+
+  --text-main: #edf1f7;
+  --text-secondary: #b4bfce;
+  --text-muted: #7a879a;
+
+  /* Tactical Amber Primary */
+  --accent: #f0a528;
+  --accent-hover: #f7b84b;
+  --accent-soft: rgba(240, 165, 40, 0.13);
+  --accent-border: rgba(240, 165, 40, 0.38);
+
+  /* CS2 Tactical Side Semantics */
+  --ct: #38bdf8;
+  --ct-soft: rgba(56, 189, 248, 0.13);
+  --ct-border: rgba(56, 189, 248, 0.38);
+
+  --t-side: #f59e0b;
+  --t-soft: rgba(245, 158, 11, 0.13);
+  --t-border: rgba(245, 158, 11, 0.38);
+
+  /* Competitive Outcome & Live Semantics */
+  --win: #22c55e;
+  --win-solid: #1d9a4c;
+  --win-solid-hover: #22b358;
+  --win-soft: rgba(34, 197, 94, 0.13);
+  --win-border: rgba(34, 197, 94, 0.36);
+
+  --loss: #ef4444;
+  --loss-soft: rgba(239, 68, 68, 0.12);
+  --loss-border: rgba(239, 68, 68, 0.36);
+
+  --live: #f43f5e;
+  --live-soft: rgba(244, 63, 94, 0.15);
+  --live-border: rgba(244, 63, 94, 0.45);
+
+  --warn: #eab308;
+  --warn-soft: rgba(234, 179, 8, 0.13);
+  --warn-border: rgba(234, 179, 8, 0.38);
+
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.12);
+  --violet-border: rgba(167, 139, 250, 0.36);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
+  --shadow-drawer: -14px 0 40px rgba(0, 0, 0, 0.6);
+
+  --scrollbar-thumb: rgba(122, 135, 154, 0.34);
+  --scrollbar-thumb-hover: rgba(122, 135, 154, 0.56);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-family:
+      Inter,
+      "Segoe UI",
+      "PingFang SC",
+      "Microsoft YaHei UI",
+      "Microsoft YaHei",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  [role="button"],
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 1px;
+    }
+  }
+
+  select option {
+    background-color: var(--bg-panel);
+    color: var(--text-main);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.score-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Signature Stratcast Tactical chamfered corners for primary CTAs & broadcast badges */
+.tactical-chamfer {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.tactical-chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+
+/* Standard scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* Responsive data table wrapper with sticky headers */
+.table-wrapper {
+  overflow: auto;
+  max-width: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--bg-panel);
+}
+
+.table-wrapper thead th {
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-panel);
+}
+
+/* Native <dialog> backdrop & scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(6, 9, 14, 0.68);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ============================================================================
+   GPU-COMPOSITED MICRO-INTERACTIONS & MOTION SYSTEM
+   Strictly respects prefers-reduced-motion AND user settings (html.reduced-motion)
+   ============================================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduced-motion) .motion-page-in {
+    animation: stratcast-page-in var(--dur-page) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html:not(.reduced-motion) .motion-drawer-in {
+    animation: stratcast-slide-in var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html:not(.reduced-motion) .motion-fade-in {
+    animation: stratcast-fade-in var(--dur-fast) ease-out;
+  }
+
+  html:not(.reduced-motion) .motion-spin {
+    animation: stratcast-spin 0.85s linear infinite;
+  }
+
+  html:not(.reduced-motion) .motion-pulse {
+    animation: stratcast-pulse 1.6s ease-in-out infinite;
+  }
+
+  html:not(.reduced-motion) .live-dot-pulse {
+    animation: stratcast-live-dot 1.4s ease-in-out infinite;
+  }
+
+  html:not(.reduced-motion) .score-flash {
+    animation: stratcast-score-flash 750ms ease-out;
+  }
+
+  html:not(.reduced-motion) .btn-press {
+    transition: transform var(--dur-micro) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  html:not(.reduced-motion) .btn-press:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+
+  html:not(.reduced-motion) .card-interactive {
+    transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+
+  html:not(.reduced-motion) .card-interactive:hover {
+    transform: translateY(-1px);
+  }
+
+  html:not(.reduced-motion) .logo-pop {
+    transition: transform var(--dur-micro) cubic-bezier(0.34, 1.56, 0.64, 1), border-color var(--dur-fast) ease;
+  }
+
+  html:not(.reduced-motion) .logo-pop:hover {
+    transform: scale(1.03);
+  }
+
+  html:not(.reduced-motion) .logo-pop:active {
+    transform: scale(0.96);
+  }
+
+  html:not(.reduced-motion) .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--bg-panel) 25%,
+      var(--bg-hover) 50%,
+      var(--bg-panel) 75%
+    );
+    background-size: 200% 100%;
+    animation: stratcast-shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+/* Color/background transitions remain gently enabled even when spatial motion is reduced */
+html.reduced-motion .live-dot-pulse,
+html.reduced-motion .motion-pulse,
+html.reduced-motion .motion-spin,
+html.reduced-motion .skeleton-shimmer {
+  animation: none;
+}
+
+@keyframes stratcast-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stratcast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stratcast-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stratcast-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stratcast-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes stratcast-live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes stratcast-score-flash {
+  0% {
+    background-color: var(--accent-soft);
+    transform: scale(1.06);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes stratcast-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

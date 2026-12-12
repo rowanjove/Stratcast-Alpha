@@ -1,0 +1,46 @@
+schema_version: "2.0"
+template_id: swiss_to_single_elim
+template_version: "1.0"
+name: Swiss + Single Elimination Playoffs (16 Teams)
+start_date_utc: "2027-02-15T10:00:00Z"
+tier: S
+environment: LAN
+simulation_mode_label: Swiss + Playoffs
+team_count: 16
+default_best_of: 3
+stages:
+  - stage_id: swiss_group
+    stage_name: Swiss Stage
+    stage_type: swiss
+    team_count: 16
+    advance_count: 8
+    eliminate_count: 8
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: major_standard
+    normal_bo: 1
+    advancement_bo: 3
+    elimination_bo: 3
+    tiebreaker: buchholz
+    avoid_rematches: true
+    position_x: 100
+    position_y: 120
+    transitions:
+      - slot_range: [1, 16]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite
+  - stage_id: playoffs
+    stage_name: Playoffs (8T Single Elim)
+    stage_type: single_elim
+    team_count: 8
+    advance_count: 1
+    eliminate_count: 7
+    normal_bo: 3
+    final_bo: 5
+    position_x: 420
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: swiss_group
+        selection_mode: all_advanced

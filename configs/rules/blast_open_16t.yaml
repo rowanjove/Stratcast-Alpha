@@ -1,0 +1,4 @@
+preset_id: blast_open_16t
+extends: iem_masters_16t
+version: "2026.1"
+description: "BLAST Open 16 Teams (2x 8-team DE Groups Top-3 -> 6-team SE Playoffs)"

@@ -1,0 +1,7 @@
+preset_id: valve_major_2025_budapest
+extends: valve_major_2025_austin
+version: "2025.2"
+description: "CS2 32-Team Major (StarLadder Budapest Major 2025, BO5 Grand Final)"
+stage_overrides:
+  playoffs:
+    final_best_of: 5

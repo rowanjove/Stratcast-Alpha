@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "actor": "codex",
+  "source_summary": "Verified Liquipedia & team announcement roster update example",
+  "notes": "Example structured batch demonstrating rename, roster update and future tournament registration.",
+  "operations": [
+    {
+      "op": "update_roster",
+      "team": "Team Vitality",
+      "starters": ["apEX", "ZywOo", "flameZ", "mezii", "ropz"],
+      "igl": "apEX",
+      "coach": "XTQZZZ",
+      "subs": [],
+      "notes": "Verified active 5-man CS2 roster",
+      "attribution": {
+        "source_name": "liquipedia_team_page",
+        "source_url": "https://liquipedia.net/counterstrike/Team_Vitality",
+        "published_at_utc": "2026-11-14T14:22:38Z",
+        "effective_from_utc": "2026-11-14T14:22:38Z",
+        "confidence": 0.98
+      }
+    }
+  ]
+}

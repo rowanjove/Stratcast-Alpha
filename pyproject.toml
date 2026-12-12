@@ -1,0 +1,102 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stratcast"
+version = "0.1.0"
+description = "Stratcast Alpha — Counter-Strike 2 Predictive Analytics & Tournament Simulator"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "catboost>=1.2.7",
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "lightgbm>=4.5.0",
+    "mwparserfromhell>=0.6.6",
+    "numba>=0.60.0",
+    "numpy>=2.0.0",
+    "openskill>=6.0.0",
+    "optuna>=4.0.0",
+    "polars>=1.15.0",
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "rich>=13.9.0",
+    "rtdl-num-embeddings>=0.0.12",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.14.0",
+    "shap>=0.46.0",
+    "tabm>=0.0.3",
+    "torch==2.4.1",
+    "typer>=0.15.0",
+    "uvicorn>=0.32.0",
+    "xgboost>=2.1.4,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.115.0",
+    "mypy>=1.13.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+    "types-PyYAML>=6.0.12",
+]
+
+[project.scripts]
+stratcast = "stratcast.cli.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stratcast"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "realdb: requires local data/stratcast.db snapshot",
+  "slow: runs longer than ~30s",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = [
+    "mwparserfromhell.*",
+    "numba.*",
+    "openskill.*",
+    "lightgbm.*",
+    "polars.*",
+    "catboost.*",
+    "xgboost.*",
+    "torch.*",
+    "tabm.*",
+    "rtdl_num_embeddings.*",
+    "optuna.*",
+    "shap.*",
+    "sklearn.*",
+    "scipy.*",
+]
+ignore_missing_imports = true
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }

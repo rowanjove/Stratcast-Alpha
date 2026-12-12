@@ -1,0 +1,99 @@
+schema_version: "2.0"
+template_id: valve_major_32t
+template_version: "2026.1"
+rule_preset_id: valve_major_2026_bo3s3
+rule_version: "2026.1"
+name: Valve Major (32 Teams · 3 Swiss + Playoffs)
+start_date_utc: "2027-06-01T10:00:00Z"
+tier: S
+environment: LAN
+simulation_mode_label: Valve Major Standard
+team_count: 32
+default_best_of: 3
+map_reuse_allowed: false
+notes: Official 32-team 4-stage Valve Major format (Stage 1 Swiss -> Stage 2 Swiss -> Stage 3 Swiss -> 8-team Single Elim Playoffs with BO5 Grand Final).
+stages:
+  - stage_id: stage1
+    stage_name: Stage 1 (Challengers)
+    stage_type: swiss
+    team_count: 16
+    advance_count: 8
+    eliminate_count: 8
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: major_standard
+    normal_bo: 1
+    advancement_bo: 3
+    elimination_bo: 3
+    tiebreaker: buchholz
+    avoid_rematches: true
+    position_x: 60
+    position_y: 120
+    transitions:
+      - slot_range: [1, 16]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite
+  - stage_id: stage2
+    stage_name: Stage 2 (Contenders)
+    stage_type: swiss
+    team_count: 16
+    advance_count: 8
+    eliminate_count: 8
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: major_standard
+    normal_bo: 1
+    advancement_bo: 3
+    elimination_bo: 3
+    tiebreaker: buchholz
+    avoid_rematches: true
+    position_x: 320
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite
+      - slot_range: [9, 16]
+        source_stage_id: stage1
+        selection_mode: all_advanced
+  - stage_id: stage3
+    stage_name: Stage 3 (Legends)
+    stage_type: swiss
+    team_count: 16
+    advance_count: 8
+    eliminate_count: 8
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: all_bo3
+    normal_bo: 3
+    advancement_bo: 3
+    elimination_bo: 3
+    tiebreaker: buchholz
+    avoid_rematches: true
+    position_x: 580
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite
+      - slot_range: [9, 16]
+        source_stage_id: stage2
+        selection_mode: all_advanced
+  - stage_id: playoffs
+    stage_name: Champions Playoffs
+    stage_type: single_elim
+    team_count: 8
+    advance_count: 1
+    eliminate_count: 7
+    normal_bo: 3
+    final_bo: 5
+    has_third_place: false
+    position_x: 840
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: stage3
+        selection_mode: all_advanced

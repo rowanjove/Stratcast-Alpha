@@ -1,0 +1,1497 @@
+{
+  "$defs": {
+    "RecordRosterChangeEventOp": {
+      "properties": {
+        "op": {
+          "const": "record_roster_change",
+          "default": "record_roster_change",
+          "title": "Op",
+          "type": "string"
+        },
+        "team": {
+          "title": "Team",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "player_join",
+            "player_leave",
+            "standin",
+            "loan",
+            "igl_change",
+            "coach_change",
+            "role_adjustment",
+            "team_rename",
+            "core_transfer",
+            "roster_rebuild",
+            "reunion",
+            "comeback"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "departed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Departed",
+          "type": "array"
+        },
+        "joined": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Joined",
+          "type": "array"
+        },
+        "old_lineup": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Old Lineup",
+          "type": "array"
+        },
+        "new_lineup": {
+          "items": {
+            "type": "string"
+          },
+          "title": "New Lineup",
+          "type": "array"
+        },
+        "old_igl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Old Igl"
+        },
+        "new_igl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Igl"
+        },
+        "old_coach": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Old Coach"
+        },
+        "new_coach": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Coach"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "team",
+        "event_type",
+        "attribution"
+      ],
+      "title": "RecordRosterChangeEventOp",
+      "type": "object"
+    },
+    "RecordTransferOp": {
+      "properties": {
+        "op": {
+          "const": "record_transfer",
+          "default": "record_transfer",
+          "title": "Op",
+          "type": "string"
+        },
+        "player": {
+          "title": "Player",
+          "type": "string"
+        },
+        "from_team": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Team"
+        },
+        "to_team": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Team"
+        },
+        "role": {
+          "default": "starter",
+          "enum": [
+            "starter",
+            "igl",
+            "sub",
+            "coach",
+            "standin",
+            "loan",
+            "retired",
+            "inactive"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "effective_to_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To Utc"
+        },
+        "close_previous": {
+          "default": true,
+          "title": "Close Previous",
+          "type": "boolean"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "player",
+        "attribution"
+      ],
+      "title": "RecordTransferOp",
+      "type": "object"
+    },
+    "RenamePlayerOp": {
+      "properties": {
+        "op": {
+          "const": "rename_player",
+          "default": "rename_player",
+          "title": "Op",
+          "type": "string"
+        },
+        "old_handle_or_id": {
+          "title": "Old Handle Or Id",
+          "type": "string"
+        },
+        "new_canonical_handle": {
+          "title": "New Canonical Handle",
+          "type": "string"
+        },
+        "keep_old_as_alias": {
+          "default": true,
+          "title": "Keep Old As Alias",
+          "type": "boolean"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "old_handle_or_id",
+        "new_canonical_handle",
+        "attribution"
+      ],
+      "title": "RenamePlayerOp",
+      "type": "object"
+    },
+    "RenameTeamOp": {
+      "properties": {
+        "op": {
+          "const": "rename_team",
+          "default": "rename_team",
+          "title": "Op",
+          "type": "string"
+        },
+        "old_name_or_id": {
+          "title": "Old Name Or Id",
+          "type": "string"
+        },
+        "new_canonical_name": {
+          "title": "New Canonical Name",
+          "type": "string"
+        },
+        "new_org_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Org Name"
+        },
+        "keep_old_as_alias": {
+          "default": true,
+          "title": "Keep Old As Alias",
+          "type": "boolean"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "old_name_or_id",
+        "new_canonical_name",
+        "attribution"
+      ],
+      "title": "RenameTeamOp",
+      "type": "object"
+    },
+    "SetOrgStatusOp": {
+      "properties": {
+        "op": {
+          "const": "set_org_status",
+          "default": "set_org_status",
+          "title": "Op",
+          "type": "string"
+        },
+        "team": {
+          "title": "Team",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive",
+            "disbanded",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "rebranded_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rebranded To"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "team",
+        "status",
+        "attribution"
+      ],
+      "title": "SetOrgStatusOp",
+      "type": "object"
+    },
+    "SourceAttribution": {
+      "properties": {
+        "source_name": {
+          "minLength": 1,
+          "title": "Source Name",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "published_at_utc": {
+          "format": "date-time",
+          "title": "Published At Utc",
+          "type": "string"
+        },
+        "effective_from_utc": {
+          "format": "date-time",
+          "title": "Effective From Utc",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_name",
+        "published_at_utc",
+        "effective_from_utc"
+      ],
+      "title": "SourceAttribution",
+      "type": "object"
+    },
+    "UpdateMapPoolOp": {
+      "properties": {
+        "op": {
+          "const": "update_map_pool",
+          "default": "update_map_pool",
+          "title": "Op",
+          "type": "string"
+        },
+        "era_id": {
+          "title": "Era Id",
+          "type": "string"
+        },
+        "active_maps": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 5,
+          "title": "Active Maps",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "era_id",
+        "active_maps",
+        "attribution"
+      ],
+      "title": "UpdateMapPoolOp",
+      "type": "object"
+    },
+    "UpdatePlayerRolesOp": {
+      "properties": {
+        "op": {
+          "const": "update_player_roles",
+          "default": "update_player_roles",
+          "title": "Op",
+          "type": "string"
+        },
+        "player": {
+          "title": "Player",
+          "type": "string"
+        },
+        "team": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Team"
+        },
+        "role_vector": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Role Vector",
+          "type": "object"
+        },
+        "primary_role": {
+          "default": "unknown",
+          "enum": [
+            "igl",
+            "awp",
+            "rifler",
+            "coach",
+            "unknown"
+          ],
+          "title": "Primary Role",
+          "type": "string"
+        },
+        "secondary_roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Secondary Roles",
+          "type": "array"
+        },
+        "map_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Map Name"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "enum": [
+                "CT",
+                "T",
+                "BOTH"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side"
+        },
+        "confidence": {
+          "default": 0.8,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "country_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Country Code"
+        },
+        "real_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Real Name"
+        },
+        "effective_to_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To Utc"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "player",
+        "attribution"
+      ],
+      "title": "UpdatePlayerRolesOp",
+      "type": "object"
+    },
+    "UpdateRosterOp": {
+      "properties": {
+        "op": {
+          "const": "update_roster",
+          "default": "update_roster",
+          "title": "Op",
+          "type": "string"
+        },
+        "team": {
+          "title": "Team",
+          "type": "string"
+        },
+        "starters": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Starters",
+          "type": "array"
+        },
+        "igl": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Igl"
+        },
+        "coach": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coach"
+        },
+        "subs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Subs",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "team",
+        "starters",
+        "attribution"
+      ],
+      "title": "UpdateRosterOp",
+      "type": "object"
+    },
+    "UpsertEventRosterOp": {
+      "properties": {
+        "op": {
+          "const": "upsert_event_roster",
+          "default": "upsert_event_roster",
+          "title": "Op",
+          "type": "string"
+        },
+        "tournament_id": {
+          "title": "Tournament Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "default": "",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "team": {
+          "title": "Team",
+          "type": "string"
+        },
+        "starters": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Starters",
+          "type": "array"
+        },
+        "coach": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coach"
+        },
+        "subs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Subs",
+          "type": "array"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "tournament_id",
+        "team",
+        "starters",
+        "attribution"
+      ],
+      "title": "UpsertEventRosterOp",
+      "type": "object"
+    },
+    "UpsertIntelEventOp": {
+      "properties": {
+        "op": {
+          "const": "upsert_intel_event",
+          "default": "upsert_intel_event",
+          "title": "Op",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "event_announced",
+            "matchup_set",
+            "schedule_changed",
+            "match_started",
+            "match_finished",
+            "team_advanced",
+            "team_eliminated",
+            "team_renamed",
+            "player_transfer",
+            "standin_alert",
+            "coach_changed",
+            "ranking_shift",
+            "map_pool_change",
+            "patch_update",
+            "score_revision"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "entity_type": {
+          "enum": [
+            "event",
+            "team",
+            "player",
+            "map",
+            "match",
+            "system"
+          ],
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "related_entity_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Entity Ids",
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "severity": {
+          "default": "info",
+          "enum": [
+            "info",
+            "notable",
+            "high"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "verification_status": {
+          "default": "official",
+          "enum": [
+            "official",
+            "reliable_third_party",
+            "unconfirmed",
+            "conflict"
+          ],
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "event_type",
+        "entity_type",
+        "entity_id",
+        "title",
+        "summary",
+        "attribution"
+      ],
+      "title": "UpsertIntelEventOp",
+      "type": "object"
+    },
+    "UpsertMatchOp": {
+      "properties": {
+        "op": {
+          "const": "upsert_match",
+          "default": "upsert_match",
+          "title": "Op",
+          "type": "string"
+        },
+        "series_id": {
+          "title": "Series Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "round_label": {
+          "default": "R1",
+          "title": "Round Label",
+          "type": "string"
+        },
+        "best_of": {
+          "default": 3,
+          "enum": [
+            1,
+            3,
+            5
+          ],
+          "title": "Best Of",
+          "type": "integer"
+        },
+        "team1": {
+          "title": "Team1",
+          "type": "string"
+        },
+        "team2": {
+          "title": "Team2",
+          "type": "string"
+        },
+        "team1_score": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Team1 Score",
+          "type": "integer"
+        },
+        "team2_score": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Team2 Score",
+          "type": "integer"
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Winner"
+        },
+        "status": {
+          "default": "scheduled",
+          "enum": [
+            "scheduled",
+            "ongoing",
+            "finished",
+            "forfeit",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "lan_flag": {
+          "default": true,
+          "title": "Lan Flag",
+          "type": "boolean"
+        },
+        "scheduled_at_utc": {
+          "format": "date-time",
+          "title": "Scheduled At Utc",
+          "type": "string"
+        },
+        "schedule_published_at_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schedule Published At Utc"
+        },
+        "lineup_published_at_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lineup Published At Utc"
+        },
+        "result_published_at_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result Published At Utc"
+        },
+        "maps": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Maps",
+          "type": "array"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "series_id",
+        "stage_id",
+        "team1",
+        "team2",
+        "scheduled_at_utc",
+        "attribution"
+      ],
+      "title": "UpsertMatchOp",
+      "type": "object"
+    },
+    "UpsertPlayerStatsOp": {
+      "properties": {
+        "op": {
+          "const": "upsert_player_stats",
+          "default": "upsert_player_stats",
+          "title": "Op",
+          "type": "string"
+        },
+        "player": {
+          "title": "Player",
+          "type": "string"
+        },
+        "rating_version": {
+          "description": "Explicit rating methodology e.g. hltv_2.1, cs2_api_v1",
+          "minLength": 1,
+          "title": "Rating Version",
+          "type": "string"
+        },
+        "window_label": {
+          "default": "recent_90d",
+          "title": "Window Label",
+          "type": "string"
+        },
+        "maps_played": {
+          "minimum": 0,
+          "title": "Maps Played",
+          "type": "integer"
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rating"
+        },
+        "adr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adr"
+        },
+        "kast": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kast"
+        },
+        "kd_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kd Ratio"
+        },
+        "opening_kill_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opening Kill Ratio"
+        },
+        "multi_kill_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Multi Kill Rate"
+        },
+        "clutch_win_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clutch Win Rate"
+        },
+        "map_stats": {
+          "additionalProperties": true,
+          "title": "Map Stats",
+          "type": "object"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "player",
+        "rating_version",
+        "maps_played",
+        "attribution"
+      ],
+      "title": "UpsertPlayerStatsOp",
+      "type": "object"
+    },
+    "UpsertTeamOp": {
+      "properties": {
+        "op": {
+          "const": "upsert_team",
+          "default": "upsert_team",
+          "title": "Op",
+          "type": "string"
+        },
+        "team_name": {
+          "title": "Team Name",
+          "type": "string"
+        },
+        "team_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Team Id"
+        },
+        "region": {
+          "default": "Unknown",
+          "enum": [
+            "Europe",
+            "Americas",
+            "Asia",
+            "Unknown"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "country_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Country Code"
+        },
+        "org_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Org Name"
+        },
+        "status": {
+          "default": "active",
+          "enum": [
+            "active",
+            "inactive",
+            "disbanded",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "team_name",
+        "attribution"
+      ],
+      "title": "UpsertTeamOp",
+      "type": "object"
+    },
+    "UpsertTournamentOp": {
+      "properties": {
+        "op": {
+          "const": "upsert_tournament",
+          "default": "upsert_tournament",
+          "title": "Op",
+          "type": "string"
+        },
+        "tournament_id": {
+          "title": "Tournament Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "series_family": {
+          "default": "Custom",
+          "title": "Series Family",
+          "type": "string"
+        },
+        "tier": {
+          "default": "S",
+          "enum": [
+            "S",
+            "A",
+            "B",
+            "C",
+            "Q"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "environment": {
+          "default": "LAN",
+          "enum": [
+            "LAN",
+            "Online",
+            "Hybrid"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "rule_preset_id": {
+          "default": "iem_masters_16t",
+          "title": "Rule Preset Id",
+          "type": "string"
+        },
+        "start_date_utc": {
+          "format": "date-time",
+          "title": "Start Date Utc",
+          "type": "string"
+        },
+        "end_date_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Date Utc"
+        },
+        "prize_pool_usd": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prize Pool Usd"
+        },
+        "stages": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Stages",
+          "type": "array"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "tournament_id",
+        "name",
+        "start_date_utc",
+        "attribution"
+      ],
+      "title": "UpsertTournamentOp",
+      "type": "object"
+    },
+    "UpsertVrsEntryOp": {
+      "properties": {
+        "op": {
+          "const": "upsert_vrs_entry",
+          "default": "upsert_vrs_entry",
+          "title": "Op",
+          "type": "string"
+        },
+        "snapshot_date": {
+          "title": "Snapshot Date",
+          "type": "string"
+        },
+        "scope": {
+          "default": "global",
+          "enum": [
+            "global",
+            "europe",
+            "americas",
+            "asia"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "list_type": {
+          "default": "live",
+          "enum": [
+            "invitation",
+            "live"
+          ],
+          "title": "List Type",
+          "type": "string"
+        },
+        "team_name": {
+          "title": "Team Name",
+          "type": "string"
+        },
+        "rank_pos": {
+          "minimum": 1,
+          "title": "Rank Pos",
+          "type": "integer"
+        },
+        "vrs_points": {
+          "minimum": 0,
+          "title": "Vrs Points",
+          "type": "integer"
+        },
+        "roster_handles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roster Handles",
+          "type": "array"
+        },
+        "bounty_offered": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bounty Offered"
+        },
+        "bounty_collected": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bounty Collected"
+        },
+        "opponent_network": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opponent Network"
+        },
+        "lan_wins": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lan Wins"
+        },
+        "attribution": {
+          "$ref": "#/$defs/SourceAttribution"
+        }
+      },
+      "required": [
+        "snapshot_date",
+        "team_name",
+        "rank_pos",
+        "vrs_points",
+        "attribution"
+      ],
+      "title": "UpsertVrsEntryOp",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "actor": {
+      "default": "agent",
+      "title": "Actor",
+      "type": "string"
+    },
+    "source_summary": {
+      "minLength": 1,
+      "title": "Source Summary",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "operations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "record_roster_change": "#/$defs/RecordRosterChangeEventOp",
+            "record_transfer": "#/$defs/RecordTransferOp",
+            "rename_player": "#/$defs/RenamePlayerOp",
+            "rename_team": "#/$defs/RenameTeamOp",
+            "set_org_status": "#/$defs/SetOrgStatusOp",
+            "update_map_pool": "#/$defs/UpdateMapPoolOp",
+            "update_player_roles": "#/$defs/UpdatePlayerRolesOp",
+            "update_roster": "#/$defs/UpdateRosterOp",
+            "upsert_event_roster": "#/$defs/UpsertEventRosterOp",
+            "upsert_intel_event": "#/$defs/UpsertIntelEventOp",
+            "upsert_match": "#/$defs/UpsertMatchOp",
+            "upsert_player_stats": "#/$defs/UpsertPlayerStatsOp",
+            "upsert_team": "#/$defs/UpsertTeamOp",
+            "upsert_tournament": "#/$defs/UpsertTournamentOp",
+            "upsert_vrs_entry": "#/$defs/UpsertVrsEntryOp"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/UpsertTeamOp"
+          },
+          {
+            "$ref": "#/$defs/RenameTeamOp"
+          },
+          {
+            "$ref": "#/$defs/SetOrgStatusOp"
+          },
+          {
+            "$ref": "#/$defs/UpdateRosterOp"
+          },
+          {
+            "$ref": "#/$defs/RecordTransferOp"
+          },
+          {
+            "$ref": "#/$defs/UpsertEventRosterOp"
+          },
+          {
+            "$ref": "#/$defs/UpsertTournamentOp"
+          },
+          {
+            "$ref": "#/$defs/UpsertMatchOp"
+          },
+          {
+            "$ref": "#/$defs/UpdateMapPoolOp"
+          },
+          {
+            "$ref": "#/$defs/UpsertVrsEntryOp"
+          },
+          {
+            "$ref": "#/$defs/RenamePlayerOp"
+          },
+          {
+            "$ref": "#/$defs/UpsertPlayerStatsOp"
+          },
+          {
+            "$ref": "#/$defs/UpsertIntelEventOp"
+          },
+          {
+            "$ref": "#/$defs/UpdatePlayerRolesOp"
+          },
+          {
+            "$ref": "#/$defs/RecordRosterChangeEventOp"
+          }
+        ]
+      },
+      "minItems": 1,
+      "title": "Operations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source_summary",
+    "operations"
+  ],
+  "title": "AgentUpdateBatch",
+  "type": "object"
+}

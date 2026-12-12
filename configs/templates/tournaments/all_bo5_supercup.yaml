@@ -1,0 +1,29 @@
+schema_version: "2.0"
+template_id: all_bo5_supercup
+template_version: "1.0"
+name: All-BO5 Supercup (8 Teams · Single Elim)
+start_date_utc: "2027-05-10T10:00:00Z"
+tier: S
+environment: LAN
+simulation_mode_label: All BO5 Supercup
+team_count: 8
+default_best_of: 5
+stages:
+  - stage_id: supercup_se
+    stage_name: All-BO5 Championship Bracket
+    stage_type: single_elim
+    team_count: 8
+    advance_count: 1
+    eliminate_count: 7
+    bo_policy: all_bo5
+    opening_bo: 5
+    normal_bo: 5
+    final_bo: 5
+    has_third_place: true
+    third_place_bo: 5
+    position_x: 140
+    position_y: 120
+    transitions:
+      - slot_range: [1, 8]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite

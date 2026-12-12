@@ -1,0 +1,46 @@
+schema_version: "2.0"
+template_id: round_robin_to_playoffs
+template_version: "1.0"
+name: 2x6 Round Robin Groups + 6T Playoffs (12 Teams)
+start_date_utc: "2027-04-01T10:00:00Z"
+tier: A
+environment: LAN
+simulation_mode_label: Round Robin + Playoffs
+team_count: 12
+default_best_of: 3
+stages:
+  - stage_id: rr_groups
+    stage_name: Round Robin Groups (2x6)
+    stage_type: round_robin
+    team_count: 12
+    group_count: 2
+    group_assignment: snake
+    advance_count: 6
+    eliminate_count: 6
+    rounds_multiplier: 1
+    normal_bo: 3
+    position_x: 100
+    position_y: 120
+    transitions:
+      - slot_range: [1, 12]
+        source_stage_id: direct_invite
+        selection_mode: direct_invite
+  - stage_id: playoffs
+    stage_name: 6-Team Playoffs (Top-2 Byes)
+    stage_type: single_elim
+    team_count: 6
+    advance_count: 1
+    eliminate_count: 5
+    bye_seeds: [1, 2]
+    normal_bo: 3
+    final_bo: 5
+    has_third_place: true
+    third_place_bo: 3
+    position_x: 420
+    position_y: 120
+    transitions:
+      - slot_range: [1, 6]
+        source_stage_id: rr_groups
+        selection_mode: group_placement
+        group_placements: [1, 2, 3]
+        group_pairing_mode: cross

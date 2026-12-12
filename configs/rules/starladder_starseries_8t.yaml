@@ -1,0 +1,15 @@
+preset_id: starladder_starseries_8t
+version: "2026.1"
+description: "StarLadder StarSeries 8 Teams (Full Double Elimination, BO5 Grand Final)"
+map_pool_policy: active_duty_as_of_start
+stages:
+  - id: main_de
+    type: double_elim
+    team_count: 8
+    is_eight_team_group: false
+    default_best_of: 3
+    final_best_of: 5
+    wb_winner_map_advantage: 0
+    bracket_reset: false
+    input_slots:
+      - { slot_range: [1, 8], source: direct_vrs_invite }

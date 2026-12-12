@@ -1,0 +1,32 @@
+Stratcast Alpha
+Copyright 2026 Rowan (https://github.com/rowanjove/Stratcast-Alpha)
+
+This product is licensed under the Apache License, Version 2.0.
+
+Third-Party Software & Attribution Notices
+------------------------------------------
+Stratcast Alpha builds upon open-source libraries distributed under permissive
+licenses (Apache-2.0, MIT, BSD-3-Clause, ISC), including:
+
+- Apache ECharts (Apache-2.0) — https://echarts.apache.org/
+- CatBoost (Apache-2.0) — https://catboost.ai/
+- XGBoost (Apache-2.0) — https://xgboost.ai/
+- TabM & rtdl_num_embeddings (Apache-2.0) — Yandex Research
+- TypeScript (Apache-2.0) — Microsoft Corporation
+- FastAPI, LightGBM, OpenSkill, Optuna, Polars, Pydantic, React, Rich,
+  SHAP, Tailwind CSS, Typer, Vite (MIT)
+- HTTPX, Numba, NumPy, PyTorch, scikit-learn, SciPy, Uvicorn (BSD-3-Clause)
+- Lucide Icons (ISC)
+
+Data Source & Trademark Notices
+-------------------------------
+- Counter-Strike and Counter-Strike 2 are trademarks or registered trademarks
+  of Valve Corporation. Stratcast Alpha is an independent, non-affiliated
+  open-source analytics project.
+- Valve Regional Standings (VRS) and official tournament operation rules are
+  published by Valve Software on GitHub.
+- Historical tournament replay test fixtures derived from public Liquipedia
+  Counter-Strike pages are subject to the Liquipedia CC-BY-SA 3.0 license
+  (https://liquipedia.net/counterstrike/). Remote Liquipedia MediaWiki sync is
+  disabled by default and requires explicit user configuration and compliance
+  with Liquipedia API Terms of Use.

@@ -1,0 +1,26 @@
+preset_id: cct_series_24t
+version: "2025.1"
+description: "CCT 24-Team Hybrid (16-team All-BO3 Swiss -> Top 8 + 8 Direct Invites into Ro16 SE)"
+map_pool_policy: active_duty_as_of_start
+stages:
+  - id: swiss_stage
+    type: swiss
+    team_count: 16
+    wins_to_advance: 3
+    losses_to_eliminate: 3
+    round1_pairing: half_split
+    bo_policy: all_bo3
+    six_team_priority: valve_15
+    input_slots:
+      - { slot_range: [1, 16], source: direct_vrs_invite }
+
+  - id: playoffs
+    type: single_elim
+    team_count: 16
+    bracket_pairs: [[1, 16], [8, 9], [4, 13], [5, 12], [2, 15], [7, 10], [3, 14], [6, 11]]
+    default_best_of: 3
+    final_best_of: 3
+    has_third_place: false
+    input_slots:
+      - { slot_range: [1, 8], source: direct_vrs_invite }
+      - { slot_range: [9, 16], source: swiss_stage, rank_range: [1, 8] }

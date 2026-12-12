@@ -1,0 +1,111 @@
+config_version: pred_v4_roster_intelligence_2026_12
+is_official: true
+decay:
+  version: decay_v3_optuna_cv
+  short_term_form_days: 7.2
+  recent_player_form_days: 59.5
+  veto_behavior_days: 45.0
+  map_strength_days: 34.3
+  round_side_performance_days: 34.3
+  h2h_history_days: 208.0
+  long_term_team_strength_days: 322.5
+  long_term_player_strength_days: 322.5
+  lan_clutch_performance_days: 322.5
+  multi_scale_half_lives:
+  - 14.0
+  - 30.0
+  - 60.0
+  - 90.0
+  - 180.0
+  - 365.0
+  teammate_synergy_days: 180.0
+  tactical_system_days: 180.0
+weighting:
+  roster_mode: roster_intelligence
+  missing_roster_weight: 0.5
+  zero_overlap_floor: 0.02
+  core_break_factor: 0.55
+  igl_change_factor: 0.85
+  standin_factor: 0.8
+  inactive_map_weight: 0.55
+  map_rework_factor: 0.8
+  enable_patch_weight: false
+  prev_era_factor: 0.88
+  older_era_factor: 0.75
+  cross_surface_weight: 0.7
+  cross_bo_weight: 0.82
+shrinkage:
+  h2h_map_prior_k: 5.21
+  h2h_target_map_prior_k: 5.21
+  h2h_series_prior_k: 3.91
+  h2h_residual_prior_k: 2.27
+  h2h_round_prior_k: 5.0
+  map_kappa: 6.0
+  opp_residual_prior_k: 4.0
+enabled_h2h_stages:
+- raw
+- decay
+- weighted
+- residual_shrink
+excluded_feature_names:
+- coach_present_diff
+- common_opp_count_log
+- ctx_lan_flag
+- form_ewma_180d_diff
+- form_ewma_365d_diff
+- form_momentum_14_vs_180_diff
+- form_momentum_30_vs_180_diff
+- glicko_online_mu_diff
+- h2h_bo1_shrunk_edge
+- h2h_bo3_shrunk_edge
+- h2h_bo5_shrunk_edge
+- h2h_core_overlap_edge
+- h2h_ct_direct_edge
+- h2h_days_since_last
+- h2h_exp_map_wr_diff
+- h2h_lan_only_edge
+- h2h_map_net_wins_decayed
+- h2h_map_shrunk_diff
+- h2h_maps_count_log
+- h2h_recent_90d_count
+- h2h_recent_ewma_diff
+- h2h_roster_sim_mean
+- h2h_round_diff_shrunk
+- h2h_round_wr_diff
+- h2h_series_count_log
+- h2h_shrunk_prior_delta_map
+- h2h_shrunk_prior_delta_target_map
+- h2h_surface_matched_edge
+- h2h_t_direct_edge
+- h2h_target_map_edge
+- h2h_target_map_eff_weight
+- h2h_target_map_play_freq
+- h2h_total_weight
+- h2h_trend_45_vs_180_diff
+- h2h_uncertainty
+- h2h_weighted_map_wr_diff
+- igl_experience_matches_diff
+- indirect_common_opp_edge
+- indirect_common_opp_residual_diff
+- map_ban_post_diff
+- map_ban_post_prob_a
+- map_ban_post_prob_b
+- map_opp_adj_residual_decayed_diff
+- map_opp_quality_diff
+- map_permaban_proxy_a
+- map_permaban_proxy_b
+- map_pick_post_diff
+- map_pick_post_prob_a
+- map_pick_post_prob_b
+- online_winrate_90d_diff
+- opp_adj_form_14d_diff
+- opp_adj_form_180d_diff
+- opp_adj_form_365d_diff
+- opp_adj_form_60d_diff
+- recent_online_to_lan_flag_a
+- recent_online_to_lan_flag_b
+- ri_role_conflict_diff
+- sos_opp_glicko_180d_diff
+- sos_opp_glicko_90d_diff
+notes: 'V4 Roster Intelligence calibrated config: synergy HL=180.0d, roster_mode=roster_intelligence,
+  0 RIE features pruned via OOS ablation.'
