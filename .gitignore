@@ -26,6 +26,7 @@ data/
 *.key
 *.secret
 secrets.*
+!src/stratcast/live/secrets.py
 *.local.json
 
 # Internal planning, PRD, research & development records
