@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-ci:
+    name: Python Lint, Typecheck & Core Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies (CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.4.1+cpu"
+          pip install --no-deps tabm
+          pip install -e ".[dev]" --no-build-isolation --no-deps || true
+          pip install catboost fastapi httpx lightgbm mwparserfromhell numba numpy openskill optuna polars pydantic pyyaml rich rtdl-num-embeddings scikit-learn scipy shap typer uvicorn "xgboost>=2.1.4,<3.0" hypothesis mypy pytest ruff types-PyYAML
+          pip install -e . --no-deps
+
+      - name: Lint with Ruff
+        run: ruff check src tests
+
+      - name: Typecheck with Mypy
+        run: mypy src/stratcast/core src/stratcast/rules src/stratcast/storage
+
+      - name: Run Core Tests
+        run: pytest tests/unit tests/replay tests/leakage -q
+
+  web-ci:
+    name: Web Frontend Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install & Build
+        run: |
+          npm ci
+          npm run build
